@@ -1,6 +1,16 @@
 # Exercises
 
-## Preliminaries: Measuring power on linux
+## Preliminaries: 
+
+cloning the repo and build 
+
+    $ git clone git@github.com:universidad-zaragoza/designing-modern-processors.git
+    $ cd designing-modern-processors
+    $ mkdir build-release
+    $ cd build-release
+    $ cmake3 -DCMAKE_BUILD_TYPE=Release ../
+
+Measuring power on linux
 
 ### Compiler
 
@@ -10,7 +20,15 @@ Use your account to access to socarrat.unizar.es
 
 ## Effect of parallelism in performance
 
+Familiary yourself with the code
+
 Taylor series
+
+Measure the power with:
+
+    perf stat -a -e power/energy-cores/ -r 5 ./pi_taylor_sequential 100000000
+   
+    perf stat -a -e power/energy-cores/ -r 7 ./pi_taylor_parallel 1000000000 4
 
 ## Effect of locality on power and energy Matrix Multiplication
 
