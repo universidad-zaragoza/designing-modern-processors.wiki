@@ -10,7 +10,11 @@ cloning the repo and build
     $ cd build-release
     $ cmake3 -DCMAKE_BUILD_TYPE=Release ../
 
-Measuring power on linux
+### Measuring power on linux
+
+To measure power, we are going to rely on the power hardware counters of an Intel Skylake processors and read them with the `perf` tool. Since these counters are overall and not per application, they require administration privileges:
+
+    $ sudo -u root perf stat -a -e "power/energy-cores/" <cmd>
 
 ### Compiler
 
