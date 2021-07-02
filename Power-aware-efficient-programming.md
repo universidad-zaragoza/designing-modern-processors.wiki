@@ -8,9 +8,16 @@ To measure power, we are going to rely on the power hardware counters of an Inte
 
     $ sudo -u root perf stat -a -e "power/energy-cores/" <cmd>
 
-If you are not familiar with sudo, please take a look to its [man](https://man7.org/linux/man-pages/man8/sudo.8.html) page.
+If you are not familiar with sudo, please take a look to its
+[man](https://man7.org/linux/man-pages/man8/sudo.8.html) page. Also, before
+continuing with the lab, please take a quick look to the man page of perf
+[command](https://man7.org/linux/man-pages/man1/perf.1.html) and
+[manual](https://perf.wiki.kernel.org/index.php/Main_Page).
 
-Before continuing with the lab, please take a quick look to the man page of perf [command](https://man7.org/linux/man-pages/man1/perf.1.html) and [manual](https://perf.wiki.kernel.org/index.php/Main_Page).
+Since the counters are not application specific, if several of you run at
+experiment at the same time, the measured energy will correspond to the sum of
+the energies of all the running experiments. To get accurate results, please
+share a token on a chat, and you can perform the lab in couples.
 
 ### Compiling
 
@@ -28,6 +35,7 @@ Once you are able to measure energy and power and to compile code, it is time to
     $ mkdir build-release
     $ cd build-release
     $ cmake3 -DCMAKE_BUILD_TYPE=Release ../
+    $ make -j$(nproc)
 
 The repo uses cmake as build system that encourages to keep your binary files separated from the source code.
 
@@ -44,13 +52,13 @@ With a Taylor series, &pi; can be approximated as
 
 <img src=figures/pi_taylor.png width=300 height=100>
 
-Familiary yourself with the code
+The source code of the program is at ...
 
-Taylor series
+
 
 Measure the power with:
 
-    perf stat -a -e power/energy-cores/ -r 5 ./pi_taylor_sequential 100000000
+    $ perf stat -a -e power/energy-cores/ -r 5 ./pi_taylor_sequential 100000000
    
     perf stat -a -e power/energy-cores/ -r 7 ./pi_taylor_parallel 1000000000 4
 
