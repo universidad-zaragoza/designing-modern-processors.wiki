@@ -4,9 +4,11 @@
 
 ### Measuring Energy and Power on linux
 
-To measure power, we are going to rely on the power hardware counters of an Intel Skylake processors and read them with the `perf` tool. Since these counters are overall and not per application, they require administration privileges:
+To measure power, we are going to rely on the power hardware counters of an Intel Skylake processors and read them with the `perf` tool. Since these counters are overall and not per application, they require administration privileges and should be run with `sudo`:
 
     $ sudo -u root perf stat -a -e "power/energy-cores/" <cmd>
+
+If you are not familiar with sudo, please take a look to its [man](https://man7.org/linux/man-pages/man8/sudo.8.html) page.
 
 Before continuing with the lab, please take a quick look to the man page of perf [command](https://man7.org/linux/man-pages/man1/perf.1.html) and [manual](https://perf.wiki.kernel.org/index.php/Main_Page).
 
