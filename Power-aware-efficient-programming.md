@@ -52,9 +52,55 @@ With a Taylor series, &pi; can be approximated as
 
 <img src=figures/pi_taylor.png width=300 height=100>
 
-The source code of the program is at ...
+The C++ source code of the program is located in the pi-taylor directory of this repository and is named [pi_taylor_parallel.cc](https://github.com/universidad-zaragoza/designing-modern-processors/blob/main/pi-taylor/pi_taylor_parallel.cc).
 
+Within the source code, the `pi_taylor_chunk` functions computes and accumulates a chunk of steps from the approximation, so multiple threads can share the work because the steps and independent among them.
 
+```C++
+void
+pi_taylor_chunk(std::vector<my_float> &output,
+        size_t thread_id, size_t start_step, size_t stop_step)
+{
+
+    my_float acc = 0.0f;
+    int sign = start_step & 0x1 ? -1 : 1;
+
+    for (size_t i = start_step; i < stop_step; ++i) {
+        my_float divider = 2.0f * i + 1.0f;
+        acc += static_cast<my_float>(sign) / divider;
+        sign = -sign;
+    }
+    output[thread_id] = acc;
+}
+```
+
+Then, the main program launches a number of threads, waits for their completion, and perform the final addition and division to estimate &pi;.
+
+```C++
+    thread_vector.reserve(threads);
+    for(size_t i = 0; i < threads; ++i) {
+        auto begin = i * steps_per_thread;
+        auto end = std::min(begin + steps_per_thread, steps);
+        thread_vector.push_back(std::thread(save_times, begin, end, i));
+    }
+
+    for(auto &t: thread_vector) {
+        t.join();
+    }
+
+    my_float pi = 4.0L * std::accumulate(partial_results.begin(),
+        partial_results.end(), 0.0L);
+```
+
+Do not hesitate to ask about the code if you have any question.
+
+Inside your `build-release/pi-taylor` directory, there should be a `pi_taylor_parallel` binary. Two arguments control its execution, the number of steps and the number of threads. During the lab, the number of steps can be set to 100000000 to run the program just long enough.
+
+First, please run the program with perf (the -r 5 argument repeat the experiment 5 times) and a single thread.
+
+    $ perf stat -a -e power/energy-cores/ -r 5 ./pi_taylor_parallel 100000000 1
+
+Then, run the program with 2, 4, 8 and 16 threads. 
 
 Measure the power with:
 
