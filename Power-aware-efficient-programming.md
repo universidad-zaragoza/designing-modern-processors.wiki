@@ -14,7 +14,7 @@ Before continuing with the lab, please take a quick look to the man page of perf
 
 ### Compiling
 
-Socarrat.unizar.es uses CentOS Linux release 7.4.1708 that has gcc version 4.8.5 as the default compiler. To compiler with a never version, during all the lab, please use the [Developer Toolset 7](https://www.softwarecollections.org/en/scls/rhscl/devtoolset-7/) including gcc version 7.2.1, among other packages. To enable this toolset please type after entering your session:
+Socarrat.unizar.es uses CentOS Linux release 7.4.1708 that has gcc version 4.8.5 as the default compiler. To compile with a never version, during all the lab, please use the [Developer Toolset 7](https://www.softwarecollections.org/en/scls/rhscl/devtoolset-7/) including gcc version 7.2.1, among other packages. To enable this toolset please type after entering your session:
 
     $ scl enable devtoolset-7 bash
 
