@@ -1,8 +1,6 @@
-# Exercises
+# Hands-on Lab on Energy/Power Aware-Programming
 
 ## Preliminaries: 
-
-
 
 ### Measuring Energy and Power on linux
 
@@ -31,7 +29,18 @@ Once you are able to measure energy and power and to compile code, it is time to
 
 The repo uses cmake as build system that encourages to keep your binary files separated from the source code.
 
-## Effect of parallelism in performance
+## Effect of Parallelism in Performance
+
+The first experiment of the lab analyzes a simple code that approximates &pi; with a Taylor series.
+
+The &pi; number represents the ratio of a circle's circumference to its
+diameter, and its value was already approximated before the Common Era. The
+ancient Greek Archimedes already devised a [&pi; approximation
+algorithm](https://en.wikipedia.org/wiki/Approximations_of_%CF%80).
+
+With a Taylor series, &pi; can be approximated as
+
+<img src=figures/pi_taylor.png width=300 height=100>
 
 Familiary yourself with the code
 
