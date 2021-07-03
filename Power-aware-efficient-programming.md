@@ -6,7 +6,7 @@
 
 To measure power, we are going to rely on the power hardware counters of an Intel Skylake processors and read them with the `perf` tool. Since these counters are overall and not per application, they require administration privileges and should be run with `sudo`:
 
-    $ sudo -u root perf stat -a -e "power/energy-cores/" <cmd>
+    $ sudo perf stat -a -e "power/energy-cores/" <cmd>
 
 If you are not familiar with sudo, please take a look to its
 [man](https://man7.org/linux/man-pages/man8/sudo.8.html) page. Also, before
@@ -98,7 +98,7 @@ Inside your `build-release/pi-taylor` directory, there should be a `pi_taylor_pa
 
 First, please run the program with perf (the -r 5 argument repeats the experiment 5 times) and a single thread.
 
-    $ sudo -u root perf stat -a -e power/energy-cores/ -r 5 ./pi_taylor_parallel 100000000 1
+    $ sudo perf stat -a -e power/energy-cores/ -r 5 ./pi_taylor_parallel 100000000 1
 
 Then, run the program with 2, 4, 8 and 16 threads, and plot the results with the number of threads in the X axe and the execution time and
 total energy in the Y axe. You can use an online service such as [colab](https://colab.research.google.com/), [jupyter](https://jupyter.org/try), or your favorite spreadsheet.
