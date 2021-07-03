@@ -96,17 +96,20 @@ Do not hesitate to ask about the code if you have any question.
 
 Inside your `build-release/pi-taylor` directory, there should be a `pi_taylor_parallel` binary. Two arguments control its execution, the number of steps and the number of threads. During the lab, the number of steps can be set to 100000000 to run the program just long enough.
 
-First, please run the program with perf (the -r 5 argument repeat the experiment 5 times) and a single thread.
+First, please run the program with perf (the -r 5 argument repeats the experiment 5 times) and a single thread.
 
-    $ perf stat -a -e power/energy-cores/ -r 5 ./pi_taylor_parallel 100000000 1
+    $ sudo -u root perf stat -a -e power/energy-cores/ -r 5 ./pi_taylor_parallel 100000000 1
 
-Then, run the program with 2, 4, 8 and 16 threads. 
+Then, run the program with 2, 4, 8 and 16 threads, and plot the results with the number of threads in the X axe and the execution time and
+total energy in the Y axe. You can use an online service such as [colab](https://colab.research.google.com/), [jupyter](https://jupyter.org/try), or your favorite spreadsheet.
 
-Measure the power with:
+### Questions
 
-    $ perf stat -a -e power/energy-cores/ -r 5 ./pi_taylor_sequential 100000000
-   
-    perf stat -a -e power/energy-cores/ -r 7 ./pi_taylor_parallel 1000000000 4
+1. Are total energy and execution time correlated?
+1. Does average power increases with higher number of threads? Why?
+1. Is the total amount of work done very similar between runs with different number of threads? If yes, why energy changes between runs?
+
+
 
 ## Effect of locality on power and energy Matrix Multiplication
 
