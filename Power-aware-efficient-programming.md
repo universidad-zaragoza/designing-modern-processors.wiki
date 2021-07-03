@@ -19,6 +19,10 @@ experiment at the same time, the measured energy will correspond to the sum of
 the energies of all the running experiments. To get accurate results, please
 share a token on a chat, and you can perform the lab in couples.
 
+The `power/energy-cores/` measures only the energy of the cores, and to get the 
+energy consumption of the whole package please use `power/energy-pkg/`. In case
+you want to include DRAM energy consumption, the `power/energy-ram/` reports that metric. 
+
 ### Compiling
 
 Socarrat.unizar.es uses CentOS Linux release 7.4.1708 that has gcc version 4.8.5 as the default compiler. To compile with a never version, during all the lab, please use the [Developer Toolset 7](https://www.softwarecollections.org/en/scls/rhscl/devtoolset-7/) including gcc version 7.2.1, among other packages. To enable this toolset please type after entering your session:
@@ -105,14 +109,21 @@ total energy in the Y axe. You can use an online service such as [colab](https:/
 
 ### Questions
 
-1. Are total energy and execution time correlated?
+1. Are total energy and execution time correlated? 
 1. Does average power increases with higher number of threads? Why?
 1. Is the total amount of work done very similar between runs with different number of threads? If yes, why energy changes between runs?
-
+1. Based on the responses to the previous questions, do you think that clock distribution, instruction fetch, decode and control can represent an important part of the energy consumed?
 
 
 ## Effect of locality on power and energy Matrix Multiplication
 
-### Self-assessment questions
+One key programming optimization to save energy is locality. In general, when a program reuses data, there are fewer data movements between the memory hierarchy and the execution units, saving energy and reducing execution time. Matrix Multiplication is a problem where locality plays a significant role. The access pattern of each input matrix is opposite, while one matrix is traversed by rows, the other one is traversed by columns. Assuming a [row-major](https://en.wikipedia.org/wiki/Row-_and_column-major_order) order as C++ does, traversing by rows will ensure good spatial locality, while the stride access of the column-based traversing will probably trash the cache and waste a lot of energy bringing unused data to the on-chip caches.
 
-* energy vs power
+To check the effect of locality, in this exercise, you will compare a naive matrix multiplication implementation with a highly optimized version from the [Eigen](https://eigen.tuxfamily.org/index.php?title=Main_Page) library <sup>[1](#footnote1)</sup>. The code of both versions is located inside the [matrix-multiplication](https://github.com/universidad-zaragoza/designing-modern-processors/tree/main/matrix-multiplication) directory. Please check both versions and try to make a mental model of the cache accesses to assess their locality (both spatial and temporal).
+
+### Questions
+
+1. Please run both versions and compare execution time, average power and total energy. Are the energy gains for the package equal to the core gains?
+1. _Optional_ Based on the pi_taylor source code, write a parallel version of the matrix multiplication algorithm, enable parallelization and check whether the result trends are the same or not. You should increase the size of the matrices to make the parallelization worthy. 
+
+<a name="footnote1">1</a>: _Besides using tiling, transposing matrices, ... Eigen also can vectorize the code, so the comparison is not entirely fair._
