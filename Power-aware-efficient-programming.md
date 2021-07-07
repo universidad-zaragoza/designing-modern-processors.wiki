@@ -4,7 +4,7 @@
 
 ### Measuring Energy and Power on linux
 
-To measure power, we are going to rely on the power hardware counters of an Intel Skylake processors and read them with the `perf` tool. Since these counters are overall and not per application, they require administration privileges and should be run with `sudo`:
+To measure power, we are going to rely on the power hardware counters, Intel [RAPL](https://01.org/blogs/2014/running-average-power-limit-%E2%80%93-rapl), of an Intel Skylake processors and read them with the `perf` tool. Since these counters are overall and not per application, they require administration privileges and should be run with `sudo`:
 
     $ sudo perf stat -a -e "power/energy-cores/" <cmd>
 
@@ -12,26 +12,28 @@ If you are not familiar with sudo, please take a look to its
 [man](https://man7.org/linux/man-pages/man8/sudo.8.html) page. Also, before
 continuing with the lab, please take a quick look to the man page of perf
 [command](https://man7.org/linux/man-pages/man1/perf.1.html) and
-[manual](https://perf.wiki.kernel.org/index.php/Main_Page).
+[manual](https://perf.wiki.kernel.org/index.php/Main_Page) to the the basics of the tool.
 
-Since the counters are not application specific, if several of you run at
+Since the counters are not application specific, if several of you run an
 experiment at the same time, the measured energy will correspond to the sum of
 the energies of all the running experiments. To get accurate results, please
 share a token on a chat, and you can perform the lab in couples.
 
-The `power/energy-cores/` measures only the energy of the cores, and to get the 
-energy consumption of the whole package please use `power/energy-pkg/`. In case
-you want to include DRAM energy consumption, the `power/energy-ram/` reports that metric. 
+Intel RAPL offers readings from multiple power domain. The `power/energy-cores/` domain measures only the energy of the cores. While `power/energy-pkg/` returns the energy consumption of the whole package. Finally,  the `power/energy-ram/` reports the DRAM energy consumption metric. 
 
 ### Compiling
 
-Socarrat.unizar.es uses CentOS Linux release 7.4.1708 that has gcc version 4.8.5 as the default compiler. To compile with a never version, during all the lab, please use the [Developer Toolset 7](https://www.softwarecollections.org/en/scls/rhscl/devtoolset-7/) including gcc version 7.2.1, among other packages. To enable this toolset please type after entering your session:
+Socarrat.unizar.es uses CentOS Linux release 7.4.1708 with gcc version 4.8.5 as the default compiler. To compile with a never version during all the lab, please use the [Developer Toolset 7](https://www.softwarecollections.org/en/scls/rhscl/devtoolset-7/). This toolset includes gcc version 7.2.1, among other packages.
+
+To enable this toolset please type the following command after entering your session:
 
     $ scl enable devtoolset-7 bash
 
+Each time you enter in a terminal, enable the toolset because otherwise, you may be linking object files with incompatible C++ ABIs.
+
 ### Building the examples
 
-Once you are able to measure energy and power and to compile code, it is time to clone the repo and build the example programs. To do so, please login with your account into socarrat and run the following commands:
+Once you are able to measure energy and power and to compile code, it is time to clone the repo and build the example programs. To do so, please login again with your account into socarrat and run the following commands:
 
     $ scl enable devtoolset-7 bash # only if you haven't previously run it
     $ git clone git@github.com:universidad-zaragoza/designing-modern-processors.git
@@ -41,11 +43,13 @@ Once you are able to measure energy and power and to compile code, it is time to
     $ cmake3 -DCMAKE_BUILD_TYPE=Release ../
     $ make -j$(nproc)
 
-The repo uses cmake as build system that encourages to keep your binary files separated from the source code.
+The repo uses [cmake](https://cmake.org/) as build system that encourages to keep your binary files separated from the source code.
+
+Now, you are ready to start analyzing how different aspects affects the energy and consumption of your code. 
 
 ## Effect of Parallelism in Performance
 
-The first experiment of the lab analyzes a simple code that approximates &pi; with a Taylor series.
+The first experiment of the lab analyzes a simple C++ code that approximates &pi; with a Taylor series.
 
 The &pi; number represents the ratio of a circle's circumference to its
 diameter, and its value was already approximated before the Common Era. The
@@ -78,7 +82,7 @@ pi_taylor_chunk(std::vector<my_float> &output,
 }
 ```
 
-Then, the main program launches a number of threads, waits for their completion, and perform the final addition and division to estimate &pi;.
+Then, the main program launches a number of threads, waits for their completion, and performs the final addition and division to estimate &pi;.
 
 ```C++
     thread_vector.reserve(threads);
@@ -96,16 +100,14 @@ Then, the main program launches a number of threads, waits for their completion,
         partial_results.end(), 0.0L);
 ```
 
-Do not hesitate to ask about the code if you have any question.
-
-Inside your `build-release/pi-taylor` directory, there should be a `pi_taylor_parallel` binary. Two arguments control its execution, the number of steps and the number of threads. During the lab, the number of steps can be set to 100000000 to run the program just long enough.
+Please do not hesitate to ask about the code if you have any question. Inside your `build-release/pi-taylor` directory, there should be a `pi_taylor_parallel` binary. Two arguments control its execution, the number of steps and the number of threads. During the lab, the number of steps can be set to 100000000 to run the program just long enough.
 
 First, please run the program with perf (the -r 5 argument repeats the experiment 5 times) and a single thread.
 
     $ sudo perf stat -a -e power/energy-cores/ -r 5 ./pi_taylor_parallel 100000000 1
 
-Then, run the program with 2, 4, 8 and 16 threads, and plot the results with the number of threads in the X axe and the execution time and
-total energy in the Y axe. You can use an online service such as [colab](https://colab.research.google.com/), [jupyter](https://jupyter.org/try), or your favorite spreadsheet.
+Then, run the program with 2, 4, and 8 threads, and plot the results with the number of threads in the X axe and the execution time and
+total energy in the Y axe. You can use an online service such as [colab](https://colab.research.google.com/), [jupyter](https://jupyter.org/try), your favorite spreadsheet, or your preferred tool for plotting.
 
 ### Questions
 
@@ -127,3 +129,7 @@ To check the effect of locality, in this exercise, you will compare a naive matr
 1. _Optional_ Based on the pi_taylor source code, write a parallel version of the matrix multiplication algorithm, enable parallelization and check whether the result trends are the same or not. You should increase the size of the matrices to make the parallelization worthy. 
 
 <a name="footnote1">1</a>: _Besides using tiling, transposing matrices, ... Eigen also can vectorize the code, so the comparison is not entirely fair._
+
+## Evaluation
+
+Please send me an email to <dario@unizar.es> with the plots and your answers to the questions. 
