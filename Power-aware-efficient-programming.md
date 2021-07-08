@@ -47,7 +47,7 @@ The repo uses [cmake](https://cmake.org/) as build system that encourages to kee
 
 Now, you are ready to start analyzing how different aspects affects the energy and consumption of your code. 
 
-## Effect of Parallelism in Performance
+## Effect of Parallelism in Performance and Energy consumption
 
 The first experiment of the lab analyzes a simple C++ code that approximates &pi; with a Taylor series.
 
