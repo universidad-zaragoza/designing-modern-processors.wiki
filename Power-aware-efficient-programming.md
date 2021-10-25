@@ -2,6 +2,8 @@
 
 ## Preliminaries: 
 
+To run the experiments, we will use the socarrat.unizar.es machine that belongs to the Computer Architecture Group at the University of Zaragoza. Your user id is the same for all the machines in the [DIIS](https://diis.unizar.es/es), _a followed by your NIP_, and the password is `centro6-datos2-computadores8`.
+
 ### Measuring Energy and Power on linux
 
 To measure power, we are going to rely on the power hardware counters, Intel [RAPL](https://01.org/blogs/2014/running-average-power-limit-%E2%80%93-rapl), of an Intel Skylake processors and read them with the `perf` tool. Since these counters are overall and not per application, they require administration privileges and should be run with `sudo`:
