@@ -132,6 +132,22 @@ To check the effect of locality, in this exercise, you will compare a naive matr
 
 <a name="footnote1">1</a>: _Besides using tiling, transposing matrices, ... Eigen also can vectorize the code, so the comparison is not entirely fair._
 
+## Effect of Load Balancing on power and energy
+
+In the fork-join parallel pattern, load unbalance occurs when each thread has a different amount of work, and unbalanced parallel code tends to perform poorly. Sometimes, the inner nature of the algorithm enforces the unbalance, making very hard to ensure that all threads finish their work at the same time.
+
+To _simulate_ the effect of unbalance, we are going to modify the parallel pi_taylor code. In the provided version, all the threads performs the same amount of work that is the [ratio](https://github.com/universidad-zaragoza/designing-modern-processors/blob/865cc2285fa13732c6ef282d22520a366d225c96/pi-taylor/pi_taylor_parallel.cc#L75) between the steps and the number of threads.
+
+Please create a new pi_taylor_unbalanced based on the [pi_taylor_parallel.cc](https://github.com/universidad-zaragoza/designing-modern-processors/blob/main/pi-taylor/pi_taylor_parallel.cc) source code. Modify the program to run always with for 4 threads, 100000000 steps, and add 4 arguments representing the amount of work that each thread should perform. All these arguments together should add 1.0.
+
+Then run the following combinations of load: [ 0.85, 0.05, 0.05, 0.05], [ 0.3, 0.3, 0.3, 0.1] and [0.5, 0.2, 0.15, 0.15], plot the results for execution time and total power with the combinations on the X axe, and answer the following questions;
+
+### Questions
+
+1. Does the unbalance affects the execution time and the total energy of the program?
+1. Does the unbalance affects average power?
+1. Would a dynamic balancing policy help?
+
 ## Evaluation
 
-Please send me an email to <dario@unizar.es> with the plots and your answers to the questions. 
+Please send me an email to <victor@unizar.es> and <dario@unizar.es> with the plots and your answers to the questions. 
