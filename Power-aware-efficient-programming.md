@@ -6,7 +6,7 @@ To run the experiments, we will use the socarrat.unizar.es machine that belongs 
 
 ### Measuring Energy and Power on linux
 
-To measure power, we are going to rely on the power hardware counters, Intel [RAPL](https://01.org/blogs/2014/running-average-power-limit-%E2%80%93-rapl), of an Intel Skylake processors and read them with the `perf` tool. Since these counters are overall and not per application, they require administration privileges and should be run with `sudo`:
+To measure power, we are going to rely on the power hardware counters, Intel [RAPL](https://01.org/blogs/2014/running-average-power-limit-%E2%80%93-rapl), of an Intel Skylake processor (4 cores, 2 threads/core) and read them with the `perf` tool. Since these counters are global and not per application, they require administration privileges and should be run with `sudo`:
 
     $ sudo perf stat -a -e "power/energy-cores/" <cmd>
 
@@ -14,14 +14,14 @@ If you are not familiar with sudo, please take a look to its
 [man](https://man7.org/linux/man-pages/man8/sudo.8.html) page. Also, before
 continuing with the lab, please take a quick look to the man page of perf
 [command](https://man7.org/linux/man-pages/man1/perf.1.html) and
-[manual](https://perf.wiki.kernel.org/index.php/Main_Page) to the the basics of the tool.
+[manual](https://perf.wiki.kernel.org/index.php/Main_Page) to learn the the basics of the tool.
 
-Since the counters are not application specific, if several of you run an
+As said, since the counters are not replicated for every core, if several of you run an
 experiment at the same time, the measured energy will correspond to the sum of
 the energies of all the running experiments. To get accurate results, please
 share a token on a chat, and you can perform the lab in couples.
 
-Intel RAPL offers readings from multiple power domain. The `power/energy-cores/` domain measures only the energy of the cores. While `power/energy-pkg/` returns the energy consumption of the whole package. Finally,  the `power/energy-ram/` reports the DRAM energy consumption metric. 
+Intel RAPL offers readings from multiple power domain. The `power/energy-cores/` domain measures only the energy of the cores. While `power/energy-pkg/` returns the energy consumption of the whole package. Finally,  the `power/energy-ram/` reports the DRAM energy consumption. 
 
 ### Compiling
 
@@ -114,7 +114,7 @@ total energy in the Y axe. You can use an online service such as [colab](https:/
 ### Questions
 
 1. Are total energy and execution time correlated? 
-1. Does average power increases with higher number of threads? Why?
+1. Does average power increase with higher number of threads? Why?
 1. Is the total amount of work done very similar between runs with different number of threads? If yes, why energy changes between runs?
 1. Based on the responses to the previous questions, do you think that clock distribution, instruction fetch, decode and control can represent an important part of the energy consumed?
 
@@ -136,7 +136,7 @@ To check the effect of locality, in this exercise, you will compare a naive matr
 
 In the fork-join parallel pattern, load unbalance occurs when each thread has a different amount of work, and unbalanced parallel code tends to perform poorly. Sometimes, the inner nature of the algorithm enforces the unbalance, making very hard to ensure that all threads finish their work at the same time.
 
-To _simulate_ the effect of unbalance, we are going to modify the parallel pi_taylor code. In the provided version, all the threads performs the same amount of work that is the [ratio](https://github.com/universidad-zaragoza/designing-modern-processors/blob/865cc2285fa13732c6ef282d22520a366d225c96/pi-taylor/pi_taylor_parallel.cc#L75) between the steps and the number of threads.
+To _simulate_ the effect of unbalance, we are going to modify the parallel pi_taylor code. In the provided version, all the threads performs the same amount of work that is the [ratio](https://github.com/universidad-zaragoza/designing-modern-processors/blob/865cc2285fa13732c6ef282d22520a366d225c96/pi-taylor/pi_taylor_parallel.cc#L75) between the number of steps and the number of threads.
 
 Please create a new pi_taylor_unbalanced based on the [pi_taylor_parallel.cc](https://github.com/universidad-zaragoza/designing-modern-processors/blob/main/pi-taylor/pi_taylor_parallel.cc) source code. Modify the program to run always with for 4 threads, 100000000 steps, and add 4 arguments representing the amount of work that each thread should perform. All these arguments together should add 1.0.
 
