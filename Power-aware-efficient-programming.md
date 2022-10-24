@@ -2,11 +2,11 @@
 
 ## Preliminaries: 
 
-To run the experiments, we will use the socarrat.unizar.es machine that belongs to the Computer Architecture Group at the University of Zaragoza. Your user id is the same for all the machines in the [DIIS](https://diis.unizar.es/es), _a followed by your NIP_, and the password is `centro6-datos2-computadores8`.
+To run the experiments, we will use the socarrat.unizar.es machine that belongs to the Computer Architecture Group at the University of Zaragoza. Your user id is the same for all the machines in the [DIIS](https://diis.unizar.es/es), _followed by your NIP_, and the password is `centro6-datos2-computadores8`.
 
 ### Measuring Energy and Power on linux
 
-To measure power, we are going to rely on the power hardware counters, Intel [RAPL](https://01.org/blogs/2014/running-average-power-limit-%E2%80%93-rapl), of an Intel Skylake processor (4 cores, 2 threads/core) and read them with the `perf` tool. Since these counters are global and not per application, they require administration privileges and should be run with `sudo`:
+To measure total power (dynamic + static), we are going to rely on the Intel power hardware counters, [RAPL](https://01.org/blogs/2014/running-average-power-limit-%E2%80%93-rapl), of an Intel Skylake processor (4 cores, 2 threads/core) and read them with the `perf` tool. Since these counters are global and not per application, they require administration privileges and should be run with `sudo`:
 
     $ sudo perf stat -a -e "power/energy-cores/" <cmd>
 
@@ -21,7 +21,7 @@ experiment at the same time, the measured energy will correspond to the sum of
 the energies of all the running experiments. To get accurate results, please
 share a token on a chat, and you can perform the lab in couples.
 
-Intel RAPL offers readings from multiple power domain. The `power/energy-cores/` domain measures only the energy of the cores. While `power/energy-pkg/` returns the energy consumption of the whole package. Finally,  the `power/energy-ram/` reports the DRAM energy consumption. 
+Intel RAPL offers readings from multiple power domains. The `power/energy-cores/` domain measures only the energy of the cores. The `power/energy-pkg/` returns the energy consumption of the whole package; this domain manages the entire CPU socket, which includes all the processor cores as well as the uncore components (e.g., the last-level cache, integrated GPU, and memory controller). Finally,  the `power/energy-ram/` reports the DRAM energy consumption. 
 
 ### Compiling
 
@@ -115,11 +115,11 @@ total energy in the Y axe. You can use an online service such as [colab](https:/
 
 1. Are total energy and execution time correlated? 
 1. Does average power increase with higher number of threads? Why?
-1. Is the total amount of work done very similar between runs with different number of threads? If yes, why energy changes between runs?
+1. Is the total amount of work done very similar between runs with different number of threads? If yes, why energy may depend on the number of threads ?
 1. Based on the responses to the previous questions, do you think that clock distribution, instruction fetch, decode and control can represent an important part of the energy consumed?
 
 
-## Effect of locality on power and energy Matrix Multiplication
+## Effect of locality on power and energy in Matrix Multiplication
 
 One key programming optimization to save energy is locality. In general, when a program reuses data, there are fewer data movements between the memory hierarchy and the execution units, saving energy and reducing execution time. Matrix Multiplication is a problem where locality plays a significant role. The access pattern of each input matrix is opposite, while one matrix is traversed by rows, the other one is traversed by columns. Assuming a [row-major](https://en.wikipedia.org/wiki/Row-_and_column-major_order) order as C++ does, traversing by rows will ensure good spatial locality, while the stride access of the column-based traversing will probably trash the cache and waste a lot of energy bringing unused data to the on-chip caches.
 
@@ -150,4 +150,4 @@ Then run the following combinations of load: [ 0.85, 0.05, 0.05, 0.05], [ 0.3, 0
 
 ## Evaluation
 
-Please send me an email to <victor@unizar.es> and <dario@unizar.es> with the plots and your answers to the questions. 
+Please send me an email to <dario@unizar.es> with the graphs and the answers to the questions (standard format of Victor's Moodle). Also fill in the exercise in Moodle with the same pdf for Victor. 
