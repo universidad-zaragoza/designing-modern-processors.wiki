@@ -115,7 +115,8 @@ total energy in the Y axe. You can use an online service such as [colab](https:/
 
 1. Are total energy and execution time correlated? 
 1. Does average power increase with higher number of threads? Why?
-1. Is the total amount of work done very similar between runs with different number of threads? If yes, why energy may depend on the number of threads ?
+1. Is the total amount of work done very similar between runs with different number of threads?
+If yes, why energy may depend on the number of threads ?
 1. Based on the responses to the previous questions, do you think that clock distribution, instruction fetch, decode and control can represent an important part of the energy consumed?
 
 
