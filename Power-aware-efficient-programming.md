@@ -38,7 +38,7 @@ Each time you enter in a terminal, enable the toolset because otherwise, you may
 Once you are able to measure energy and power and to compile code, it is time to clone the repo and build the example programs. To do so, please login again with your account into socarrat and run the following commands:
 
     $ scl enable devtoolset-7 bash # only if you haven't previously run it
-    $ git clone [https://github.com/universidad-zaragoza/designing-modern-processors.git](https://github.com/universidad-zaragoza/designing-modern-processors.git)
+    $ git clone https://github.com/universidad-zaragoza/designing-modern-processors.git
     $ cd designing-modern-processors
     $ mkdir build-release
     $ cd build-release
