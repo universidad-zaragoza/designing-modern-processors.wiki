@@ -25,7 +25,7 @@ Intel RAPL offers readings from multiple power domains. The `power/energy-cores/
 
 ### Compiling
 
-Socarrat.unizar.es uses CentOS Linux release 7.4.1708 with gcc version 4.8.5 as the default compiler. To compile with a never version during all the lab, please use the [Developer Toolset 7](https://www.softwarecollections.org/en/scls/rhscl/devtoolset-7/). This toolset includes gcc version 7.2.1, among other packages.
+Socarrat.unizar.es uses CentOS Linux release 7.4.1708 with gcc version 4.8.5 as the default compiler. The default compiler works well with the example, so there is no need to use a newer version, but if you are very interested, you can try a newer compiler following these instructions. To compile with a never version during all the lab, please use the [Developer Toolset 7](https://www.softwarecollections.org/en/scls/rhscl/devtoolset-7/). This toolset includes gcc version 7.2.1, among other packages.
 
 To enable this toolset please type the following command after entering your session:
 
@@ -37,7 +37,6 @@ Each time you enter in a terminal, enable the toolset because otherwise, you may
 
 Once you are able to measure energy and power and to compile code, it is time to clone the repo and build the example programs. To do so, please login again with your account into socarrat and run the following commands:
 
-    $ scl enable devtoolset-7 bash # only if you haven't previously run it
     $ git clone https://github.com/universidad-zaragoza/designing-modern-processors.git
     $ cd designing-modern-processors
     $ mkdir build-release
