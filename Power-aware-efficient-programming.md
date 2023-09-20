@@ -133,6 +133,10 @@ To check the effect of locality, in this exercise, you will compare a naive matr
 
 <a name="footnote1">1</a>: _Besides using tiling, transposing matrices, ... Eigen also can vectorize the code, so the comparison is not entirely fair._
 
+## Effect of device selection on performance and power
+
+Continuing with the matrix multiplication example, the next step consist on comparing the Eigen optimized CPU version with their GPU counterpart based on the [cuBLAS](https://developer.nvidia.com/cublas) library. This library provides a highly optimized version of [Basic Linear Algebra Subprograms](https://en.wikipedia.org/wiki/Basic_Linear_Algebra_Subprograms), BLAS, on GPU.
+
 ## Effect of Load Balancing on power and energy
 
 In the fork-join parallel pattern, load unbalance occurs when each thread has a different amount of work, and unbalanced parallel code tends to perform poorly. Sometimes, the inner nature of the algorithm enforces the unbalance, making very hard to ensure that all threads finish their work at the same time.
