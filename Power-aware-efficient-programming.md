@@ -135,7 +135,35 @@ To check the effect of locality, in this exercise, you will compare a naive matr
 
 ## Effect of device selection on performance and power
 
-Continuing with the matrix multiplication example, the next step consist on comparing the Eigen optimized CPU version with their GPU counterpart based on the [cuBLAS](https://developer.nvidia.com/cublas) library. This library provides a highly optimized version of [Basic Linear Algebra Subprograms](https://en.wikipedia.org/wiki/Basic_Linear_Algebra_Subprograms), BLAS, on GPU.
+Continuing with the matrix multiplication example, the next step consist on comparing the Eigen optimized CPU version with their GPU counterpart based on the [cuBLAS](https://developer.nvidia.com/cublas) library. This library provides a highly optimized version of [Basic Linear Algebra Subprograms](https://en.wikipedia.org/wiki/Basic_Linear_Algebra_Subprograms), BLAS, on GPU. On the socarrat system, the GPU is a Nvidia GeForce RTX 3090 Ti. To estimate the GPU power consumption, Nvidia provides the `nvidia-smi` tool that queries the GPU and prints the power drawn, among other things. In our particular case, the following command prints the power drawn every second during ten seconds:
+
+    $ nvidia-smi dmon -s p -c 10
+
+Since the execution time of the code and the period of the tool is large, to estimate the power and energy, we are going to assume that the maximum value read represents the average power for the whole execution. For example, for the following output, the assumed average power will be 96 W.
+
+    [dariosg@socarrat man]$ nvidia-smi dmon -s p -c 10                                                                                                                                                                        
+    # gpu   pwr gtemp mtemp
+    # Idx     W     C     C
+        0    15    51     -
+        0    15    51     -
+        0    15    51     -
+        0    15    51     -
+        0    62    53     -
+        0    95    53     -
+        0    96    53     -
+        0    96    52     -
+        0    60    53     -
+        0    95    54     -
+
+Now, please run the eigen_matrix_multiplication, CPU, and cublas_matrix_multiplication, GPU, applications and collect the execution time and energy of both executions.
+
+### Questions
+
+1. Open the [cublas_matrix_multiplication.cc](https://github.com/universidad-zaragoza/designing-modern-processors/blob/main/matrix-multiplication/cublas_matrix_multiplication.cc) file and find where the time measurement process starts and stops. Does the measured time
+includes the data transfer time between CPU and GPU or only the execution time on the GPU? Why?
+1. How many FLOPS operations perform the program, only in the matrix multiplication? Please compute the energy efficiency (in terms of FLOPS/Jules) of the CPU and the GPU? Which device is more efficient if we only account for the device themselves?
+1. While the GPU performs the matrix multiplication, the CPU is also active? What is the energy efficiency when the host CPU energy is included?
+1. Based on the previous results? Are GPUs a good accelerator for heavy computing tasks? 
 
 ## Effect of Load Balancing on power and energy
 
@@ -155,4 +183,4 @@ Then run the following combinations of load: [ 0.85, 0.05, 0.05, 0.05], [ 0.3, 0
 
 ## Evaluation
 
-Please send me an email to <dario@unizar.es> with the graphs and the answers to the questions (standard format of Victor's Moodle). Also fill in the exercise in Moodle with the same pdf for Victor. 
+Fill in the exercise in Moodle with your answers. 
