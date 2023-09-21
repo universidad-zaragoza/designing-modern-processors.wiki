@@ -19,7 +19,7 @@ continuing with the lab, please take a quick look to the man page of perf
 As said, since the counters are not replicated for every core, if several of you run an
 experiment at the same time, the measured energy will correspond to the sum of
 the energies of all the running experiments. To get accurate results, please
-share a token on a chat, and you can perform the lab in couples.
+share a token on a chat. Also, you can perform the lab in couples to reduce the total number of runs.
 
 Intel RAPL offers readings from multiple power domains. The `power/energy-cores/` domain measures only the energy of the cores. The `power/energy-pkg/` returns the energy consumption of the whole package; this domain manages the entire CPU socket, which includes all the processor cores as well as the uncore components (e.g., the last-level cache, integrated GPU, and memory controller). Finally,  the `power/energy-ram/` reports the DRAM energy consumption. 
 
@@ -107,16 +107,16 @@ First, please run the program with perf (the -r 5 argument repeats the experimen
 
     $ sudo perf stat -a -e power/energy-cores/ -r 5 ./pi_taylor_parallel 100000000 1
 
-Then, run the program with 2, 4, and 8 threads, and plot the results with the number of threads in the X axe and the execution time and
+Then, run the program with 2, 4, 8, and 16threads, and plot the results with the number of threads in the X axe and the execution time and
 total energy in the Y axe. You can use an online service such as [colab](https://colab.research.google.com/), [jupyter](https://jupyter.org/try), your favorite spreadsheet, or your preferred tool for plotting.
 
 ### Questions
 
-1. Are total energy and execution time correlated? 
-1. Does average power increase with higher number of threads? Why?
+1. Do total energy and execution time correlate? Why? 
+1. Does average power increases when the number of threads does so? Why?
 1. Is the total amount of work done very similar between runs with different number of threads?
 If yes, why energy may depend on the number of threads ?
-1. Based on the responses to the previous questions, do you think that clock distribution, instruction fetch, decode and control can represent an important part of the energy consumed?
+1. Based on the responses to the previous questions, do you think that the control parts of the processors such as clock distribution, instruction fetch, decode and control can represent an important part of the energy consumed?
 
 
 ## Effect of locality on power and energy in Matrix Multiplication
@@ -127,7 +127,7 @@ To check the effect of locality, in this exercise, you will compare a naive matr
 
 ### Questions
 
-1. Please run both versions and compare execution time, average power and total energy. Are the energy gains for the package equal to the core gains?
+1. Please run both versions and compare execution time, average power, and total energy. Are the energy gains for the package equal to the core gains? 
 1. _Optional_ Based on the pi_taylor source code, write a parallel version of the matrix multiplication algorithm, enable parallelization and check whether the result trends are the same or not. You should increase the size of the matrices to make the parallelization worthy. 
 
 <a name="footnote1">1</a>: _Besides using tiling, transposing matrices, ... Eigen also can vectorize the code, so the comparison is not entirely fair._
