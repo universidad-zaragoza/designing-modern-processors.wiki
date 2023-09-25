@@ -191,7 +191,7 @@ Then it is possible to adjust the frequency of the cores through the same interf
 ### Questions
 
 1. Create a shell script that set the frequency to a predefined frequency with the userspace governor. _Note that the script has to store the previous governor, run an experiment, and finally get the system back to the previous governor._
-1. Run Eigen's parallel version on the CPU and the lowest, highest and middle frequencies with all the cores enables. Then compute the FLOPs/Jule and discuss the results.
+1. Run Eigen's parallel version on the CPU and the lowest, highest and middle frequencies with all the cores enabled. Then compute the FLOPs/Jule and discuss the results.
 
 ## Evaluation
 
