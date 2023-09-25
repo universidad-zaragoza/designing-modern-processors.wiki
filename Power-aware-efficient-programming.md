@@ -180,6 +180,19 @@ Then run the following combinations of load: [ 0.85, 0.05, 0.05, 0.05], [ 0.3, 0
 1. Does the unbalance affects average power?
 1. Would a dynamic balancing policy help?
 
+## _Optional_ Effect of frequency in performance and energy efficiency
+
+Modern processor provide support to adjust their power consumption with the adjustment of processor frequencies via the ACPI P-states. So, to perform this optional section, we have to enable a power governor that allows to adjust the processor frequency from userspace. In Linux, the `userspace` governor provides this capability and can be enabled with:
+
+    $ echo "userspace" | /sys/devices/system/cpu/cpu0/cpufreq/scaling_governor # with super-privileges
+
+Then it is possible to adjust the frequency of the cores through the same interface that is explained in the [Linux documentation](https://docs.kernel.org/admin-guide/pm/cpufreq.html).
+
+### Questions
+
+1. Create a shell script that set the frequency to a predefined frequency with the userspace governor
+1. Run Eigen's parallel version on the CPU and the lowest, highest and middle frequencies with all the cores enables. Then compute the FLOPs/Jule and discuss the results.
+
 ## Evaluation
 
 Fill in the exercise in Moodle with your answers. 
