@@ -195,4 +195,4 @@ Then it is possible to adjust the frequency of the cores through the same interf
 
 ## Evaluation
 
-Fill in the exercise in Moodle with your answers. 
+Fill in the responses in a brief report with your answers and submit it through [moodle](https://moodle.unizar.es/add/mod/assign/view.php?id=5213183) as a pdf file. _Please do not include any screen capture unless you justify its value._
