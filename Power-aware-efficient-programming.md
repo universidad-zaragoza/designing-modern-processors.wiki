@@ -63,7 +63,7 @@ With a Taylor series, &pi; can be approximated as
 
 The C++ source code of the program is located in the pi-taylor directory of this repository and is named [pi_taylor_parallel.cc](https://github.com/universidad-zaragoza/designing-modern-processors/blob/main/pi-taylor/pi_taylor_parallel.cc).
 
-Within the source code, the `pi_taylor_chunk` functions computes and accumulates a chunk of steps from the approximation, so multiple threads can share the work because the steps and independent among them.
+Within the source code, the `pi_taylor_chunk` functions computes and accumulates a chunk of steps from the approximation, so multiple threads can share the work because the steps are independent among them.
 
 ```C++
 void
