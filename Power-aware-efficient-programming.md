@@ -48,7 +48,7 @@ The repo uses [cmake](https://cmake.org/) as build system that encourages to kee
 
 Now, you are ready to start analyzing how different aspects affects the energy and consumption of your code. 
 
-## Effect of Parallelism in Performance and Energy consumption
+## Effect of Parallelism in Performance and Energy consumption on CPU
 
 The first experiment of the lab analyzes a simple C++ code that approximates &pi; with a Taylor series.
 
@@ -107,7 +107,7 @@ First, please run the program with perf (the -r 5 argument repeats the experimen
 
     $ sudo perf stat -a -e power/energy-cores/ -r 5 ./pi_taylor_parallel 100000000 1
 
-Then, run the program with 2, 4, 8, and 16threads, and plot the results with the number of threads in the X axe and the execution time and
+Then, run the program with 2, 4, 8, and 16 threads, and plot the results with the number of threads in the X axe and the execution time and
 total energy in the Y axe. You can use an online service such as [colab](https://colab.research.google.com/), [jupyter](https://jupyter.org/try), your favorite spreadsheet, or your preferred tool for plotting.
 
 ### Questions
@@ -119,7 +119,7 @@ If yes, why energy may depend on the number of threads ?
 1. Based on the responses to the previous questions, do you think that the control parts of the processors such as clock distribution, instruction fetch, decode and control can represent an important part of the energy consumed?
 
 
-## Effect of locality on power and energy in Matrix Multiplication
+## Effect of locality on power and energy in Matrix Multiplication on CPU
 
 One key programming optimization to save energy is locality. In general, when a program reuses data, there are fewer data movements between the memory hierarchy and the execution units, saving energy and reducing execution time. Matrix Multiplication is a problem where locality plays a significant role. The access pattern of each input matrix is opposite, while one matrix is traversed by rows, the other one is traversed by columns. Assuming a [row-major](https://en.wikipedia.org/wiki/Row-_and_column-major_order) order as C++ does, traversing by rows will ensure good spatial locality, while the stride access of the column-based traversing will probably trash the cache and waste a lot of energy bringing unused data to the on-chip caches.
 
