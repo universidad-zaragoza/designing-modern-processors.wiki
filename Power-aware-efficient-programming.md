@@ -128,7 +128,6 @@ To check the effect of locality, in this exercise, you will compare a naive matr
 ### Questions
 
 1. Please run both versions and compare execution time, average power, and total energy. Are the energy gains for the package equal to the core gains? 
-1. _Optional_ Based on the pi_taylor source code, write a parallel version of the matrix multiplication algorithm, enable parallelization and check whether the result trends are the same or not. You should increase the size of the matrices to make the parallelization worthy. 
 
 <a name="footnote1">1</a>: _Besides using tiling, transposing matrices, ... Eigen also can vectorize the code, so the comparison is not entirely fair._
 
