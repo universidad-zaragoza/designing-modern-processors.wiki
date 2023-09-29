@@ -185,12 +185,11 @@ Modern processor provide support to adjust their power consumption with the adju
 
     $ echo "userspace" | /sys/devices/system/cpu/cpu0/cpufreq/scaling_governor # with super-privileges
 
-Then it is possible to adjust the frequency of the cores through the same interface that is explained in the [Linux documentation](https://docs.kernel.org/admin-guide/pm/cpufreq.html).
+Then it is possible to adjust the frequency of the cores through the same interface that is explained in the [Linux documentation](https://docs.kernel.org/admin-guide/pm/cpufreq.html). Also, on some Intel CPUs, the `intel_pstate` driver enables changing the frequency as well.
 
 ### Questions
 
-1. Create a shell script that set the frequency to a predefined frequency with the userspace governor. _Note that the script has to store the previous governor, run an experiment, and finally get the system back to the previous governor._
-1. Run Eigen's parallel version on the CPU and the lowest, highest and middle frequencies with all the cores enabled. Then compute the FLOPs/Jule and discuss the results.
+1. Run Eigen's parallel version on the CPU and the lowest (19, 19) , highest (100, 100), and middle frequencies  (60, 60) with all the cores enabled with the provided [script](https://github.com/universidad-zaragoza/designing-modern-processors/blob/main/scripts/change_frequencies_p_states.sh). Then compute the FLOPs/Jule and discuss the results.
 
 ## Evaluation
 
