@@ -189,7 +189,7 @@ Then it is possible to adjust the frequency of the cores through the same interf
 
 ### Questions
 
-1. Run Eigen's parallel version on the CPU and the lowest (19, 19) , highest (100, 100), and middle frequencies  (60, 60) with all the cores enabled with the provided [script](https://github.com/universidad-zaragoza/designing-modern-processors/blob/main/scripts/change_frequencies_p_states.sh). Then compute the FLOPs/Jule and discuss the results.
+1. Run Eigen's parallel version on the CPU and the lowest (19, 19) , highest (100, 100), and middle frequencies  (60, 60) with all the cores enabled with the provided [script](https://github.com/universidad-zaragoza/designing-modern-processors/blob/main/scripts/change_frequencies_p_states.sh). Then compute the FLOPs/Jule and discuss the results. Please note that `intel_pstate` uses values between 0 and 100 to represent the frequencies. To know the running frequency of the cores please use the `sudo cpupower monitor -m Mperf` command that displays the exact frequencies as reported by the kernel. There will be some minor differences in KiloHertz, so for the sake of simplicity, please round to the next hundredth value.
 
 ## Evaluation
 
