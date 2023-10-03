@@ -181,14 +181,14 @@ Then run the following combinations of load: [ 0.85, 0.05, 0.05, 0.05], [ 0.3, 0
 
 ## _Optional_ Effect of frequency in performance and energy efficiency
 
-Modern processor provide support to adjust their power consumption with the adjustment of processor frequencies via the ACPI P-states.
-In order to measure the impact on frequency, we are going to fix the application, Eigen's based parallel matrix multiplication on CPU, and then tune the frequencies to see what are the differences in execution time and energy.
+Modern processor provide support to adjust their power consumption with the adjustment of processor frequencies, aka Dynamic Voltage Frequency Scaling, via the ACPI P-states.
+In order to measure the impact of voltage-frequency scaling on performance, we are going to fix the application, Eigen's based parallel matrix multiplication on CPU, and then tune the processor frequency to see what are the differences in execution time and energy. Note that in `socarrat.unizar.es` the frequencies of all cores work in lock-step mode, so all frequencies are always the same.
 
-So, to perform this optional section, we have to enable a power governor that allows to adjust the processor frequency from userspace. In Linux, the `userspace` governor provides this capability and can be enabled with:
+In order to perform this optional section, we have to enable a power governor that allows to adjust the processor frequency from userspace. In Linux there are several options. First, the `userspace` governor provides this capability and can be enabled with:
 
     $ echo "userspace" | /sys/devices/system/cpu/cpu0/cpufreq/scaling_governor # with super-privileges
 
-Then it is possible to adjust the frequency of the cores through the same interface that is explained in the [Linux documentation](https://docs.kernel.org/admin-guide/pm/cpufreq.html). Also, on some Intel CPUs, the [intel_pstate](https://www.kernel.org/doc/html/v4.12/admin-guide/pm/intel_pstate.html) driver enables changing the frequency as well. Currently, socarrat.unizar.es uses the `intel_pstate` driver, so the frequency adjustments will be performed by tweaking the available frequency ranges of the governor with two attributes: `min_perf_pct` and `max_perf_pct` located inside the `/sys/devices/system/cpu/cpufreq/intel_pstate/` directory. To simplify the task, [change_frequencies_p_states.sh](https://github.com/universidad-zaragoza/designing-modern-processors/blob/main/scripts/change_frequencies_p_states.sh) adjust the attributes to the desired values and measures the energy consumption with `perf`.
+Then it is possible to adjust the frequency of the cores through the same interface that is explained in the [Linux documentation](https://docs.kernel.org/admin-guide/pm/cpufreq.html). Second, also, on some Intel CPUs, the [intel_pstate](https://www.kernel.org/doc/html/v4.12/admin-guide/pm/intel_pstate.html) driver enables changing the frequency as well. Currently, socarrat.unizar.es uses the `intel_pstate` driver, so the frequency adjustments will be performed by tweaking the available frequency ranges of the governor with two attributes: `min_perf_pct` and `max_perf_pct` located inside the `/sys/devices/system/cpu/cpufreq/intel_pstate/` directory. To simplify the task, [change_frequencies_p_states.sh](https://github.com/universidad-zaragoza/designing-modern-processors/blob/main/scripts/change_frequencies_p_states.sh) adjust the attributes to the desired values and measures the energy consumption with `perf`.
 
 ### Questions
 
