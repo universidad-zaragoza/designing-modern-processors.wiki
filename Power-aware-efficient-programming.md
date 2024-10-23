@@ -153,7 +153,7 @@ Since the execution time of the code and the period of the tool is large, to est
         0    60    53     -
         0    95    54     -
 
-Now, please run the eigen_matrix_multiplication, CPU, and cublas_matrix_multiplication, GPU, applications and collect the execution time and energy of both executions.
+Now, please run the eigen_matrix_multiplication, CPU, and cublas_matrix_multiplication, GPU, applications and collect the execution time and energy of both executions for matrices of the same size.
 
 ### Questions
 
