@@ -27,7 +27,7 @@ Intel RAPL offers readings from multiple power domains. The `power/energy-cores/
 
 Socarrat.unizar.es uses CentOS Linux release 7.4.1708 with gcc version 4.8.5 as the default compiler. The default compiler works well with the example, so there is no need to use a newer version, but if you are very interested, you can try a newer compiler following these instructions. To compile with a newer version during all the lab, please use the [Developer Toolset 7](https://www.softwarecollections.org/en/scls/rhscl/devtoolset-7/). This toolset includes gcc version 7.2.1, among other packages.
 
-To enable this toolset please type the following command after entering your session:
+To enable this toolset, which is not recommended, please type the following command after entering your session:
 
     $ scl enable devtoolset-7 bash
 
