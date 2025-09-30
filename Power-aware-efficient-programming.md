@@ -23,26 +23,21 @@ share a token on a chat. Also, you can perform the lab in couples to reduce the 
 
 Intel RAPL offers readings from multiple power domains. The `power/energy-cores/` domain measures only the energy of the cores. The `power/energy-pkg/` returns the energy consumption of the whole package; this domain manages the entire CPU socket, which includes all the processor cores as well as the uncore components (e.g., the last-level cache, integrated GPU, and memory controller). Finally,  the `power/energy-ram/` reports the DRAM energy consumption. 
 
-### Compiling
-
-Socarrat.unizar.es uses CentOS Linux release 7.4.1708 with gcc version 4.8.5 as the default compiler. The default compiler works well with the example, so there is no need to use a newer version, but if you are very interested, you can try a newer compiler following these instructions. To compile with a newer version during all the lab, please use the [Developer Toolset 7](https://www.softwarecollections.org/en/scls/rhscl/devtoolset-7/). This toolset includes gcc version 7.2.1, among other packages.
-
-To enable this toolset, which is not recommended, please type the following command after entering your session:
-
-    $ scl enable devtoolset-7 bash
-
-Each time you enter in a terminal, enable the toolset because otherwise, you may be linking object files with incompatible C++ ABIs.
-
 ### Building the examples
 
 Once you are able to measure energy and power and to compile code, it is time to clone the repo and build the example programs. To do so, please login again with your account into socarrat and run the following commands:
 
-    $ git clone https://github.com/universidad-zaragoza/designing-modern-processors.git
-    $ cd designing-modern-processors
-    $ mkdir build-release
-    $ cd build-release
-    $ cmake3 -DCMAKE_BUILD_TYPE=Release ../
-    $ make -j$(nproc)
+    git clone https://github.com/universidad-zaragoza/designing-modern-processors.git
+    
+    cd designing-modern-processors
+    
+    mkdir build-release
+    
+    cd build-release
+    
+    cmake -DCMAKE_BUILD_TYPE=Release ../
+    
+    make -j$(nproc)
 
 The repo uses [cmake](https://cmake.org/) as build system that encourages to keep your binary files separated from the source code.
 
