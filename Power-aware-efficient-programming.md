@@ -6,13 +6,11 @@ To run the experiments, we will use the socarrat.unizar.es machine that belongs 
 
 ### Measuring Energy and Power on linux
 
-To measure total power (dynamic + static), we are going to rely on the Intel power hardware counters, [RAPL](https://01.org/blogs/2014/running-average-power-limit-%E2%80%93-rapl), of an Intel Skylake processor (4 cores, 2 threads/core) and read them with the `perf` tool. Since these counters are global and not per application, they require administration privileges and should be run with `sudo`:
+To measure total power (dynamic + static), we are going to rely on the Intel power hardware counters, [RAPL](https://01.org/blogs/2014/running-average-power-limit-%E2%80%93-rapl), of an Intel Skylake processor (4 cores, 2 threads/core) and read them with the `perf` tool. Since these counters are global and not per application, the results may be incorrect with multiple users. You can run the tool with:
 
-    $ sudo perf stat -a -e "power/energy-cores/" <cmd>
+    $ perf stat -a -e "power/energy-cores/" <cmd>
 
-If you are not familiar with sudo, please take a look to its
-[man](https://man7.org/linux/man-pages/man8/sudo.8.html) page. Also, before
-continuing with the lab, please take a quick look to the man page of perf
+Also, before continuing with the lab, please take a quick look to the man page of perf
 [command](https://man7.org/linux/man-pages/man1/perf.1.html) and
 [manual](https://perf.wiki.kernel.org/index.php/Main_Page) to learn the the basics of the tool.
 
