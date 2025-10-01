@@ -172,6 +172,22 @@ Then run the following combinations of load: [ 0.85, 0.05, 0.05, 0.05], [ 0.3, 0
 1. Does the unbalance affects average power?
 1. Would a dynamic balancing policy help?
 
+## Impact of idle time in energy
+
+Until now, all experiments execute a program, and the energy consumption corresponds to "useful work". However, what happens when the system is idle doing _nothing_? Without any support, the system would be consuming useless energy, and modern processors implement the [ACPI power states](https://uefi.org/htmlspecs/ACPI_Spec_6_4_html/08_Processor_Configuration_and_Control/processor-power-states.html) to sleep, and reduce consumption, when idle. ACPI distinguish several power states, starting from C0 and going to deeper sleep states that saves more energy C_x_. On the Intel Nehalem microarchitecture of `socarrat`, we have the following states:
+
+1. *C0*: Active state, the processor is not executing instructions
+1. *C1*: Idle state, the processor executes the `HALT` instructions, so the clock stops.
+1. *C1E*: Idle state, enhanced C1 state when Vdd also reduces
+1. *C2, ..., C6: Idle states, where the processors go to a deeper sleep state as the state number grows.
+
+For Intel cpus in the linux kernel, the [cpuidle](https://docs.kernel.org/admin-guide/pm/cpuidle.html) driver manages idle time and provides statistics on how long each logical CPU has been in each state.
+
+### Questions
+
+1. Please pick a single logical CPU, from 0 to 7, and enter the `/sys/devices/system/cpu/cpu<N>/cpuidle/` directory. There perform an `ls` and with the cpuidle manual describe the information contained at the following files: `above`, `bellow`, `residency`, `latency`, `time`, and `usage`.
+1. Assuming that staying at C6 reduces power by 85%, assuming a Thermal Design Power of 130 W, see [red hat documentation](https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/7/html/power_management_guide/core_infrastructure), how much energy cpuidle has saved compared to having remained at C0 state at half of the TPD.
+
 ## _Optional_ Effect of frequency in performance and energy efficiency
 
 Modern processor provide support to adjust their power consumption with the adjustment of processor frequencies, aka Dynamic Voltage Frequency Scaling, via the ACPI P-states.
