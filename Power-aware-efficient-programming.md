@@ -98,7 +98,7 @@ Please do not hesitate to ask about the code if you have any question. Inside yo
 
 First, please run the program with perf (the -r 5 argument repeats the experiment 5 times) and a single thread.
 
-    $ sudo perf stat -a -e power/energy-cores/ -r 5 ./pi_taylor_parallel 100000000 1
+    $ perf stat -a -e power/energy-cores/ -r 5 ./pi_taylor_parallel 100000000 1
 
 Then, run the program with 2, 4, 8, and 16 threads, and plot the results with the number of threads in the X axe and the execution time and
 total energy in the Y axe. You can use an online service such as [colab](https://colab.research.google.com/), [jupyter](https://jupyter.org/try), your favorite spreadsheet, or your preferred tool for plotting.
