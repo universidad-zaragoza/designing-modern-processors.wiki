@@ -186,7 +186,8 @@ For Intel cpus in the linux kernel, the [cpuidle](https://docs.kernel.org/admin-
 ### Questions
 
 1. Please pick a single logical CPU, from 0 to 7, and enter the `/sys/devices/system/cpu/cpu<N>/cpuidle/` directory. There perform an `ls` and with the cpuidle manual describe the information contained at the following files: `above`, `bellow`, `residency`, `latency`, `time`, and `usage`.
-1. Assuming that staying at C6 reduces power by 85%, assuming a Thermal Design Power of 130 W, see [red hat documentation](https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/7/html/power_management_guide/core_infrastructure), how much energy cpuidle has saved compared to having remained at C0 state at half of the TPD.
+1. Since the last boot of the machine, what is the percentage of time that your selected CPU has been in the C6 state? _The command `uptime -p` returns how long the system has been running_
+1. Assuming this CPU experiences the following conditions: 1) staying at C6 reduces power by 85% of the Thermal Design Power (TPD), and 2) the TPD of the processor is 130 W, see [red hat documentation](https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/7/html/power_management_guide/core_infrastructure), how much energy cpuidle has saved compared to having remained at C0 state at half of the TPD for two hours?
 
 ## _Optional_ Effect of frequency in performance and energy efficiency
 
