@@ -2,7 +2,7 @@
 
 ## Preliminaries: 
 
-To run the experiments, we will use the socarrat.unizar.es machine that belongs to the Computer Architecture Group at the University of Zaragoza. Your user id is the same for all the machines in the [DIIS](https://diis.unizar.es/es), _ letter "a" followed by your NIP_, and the password is `centro6-datos2-computadores8`.
+To run the experiments, we will use the socarrat.unizar.es machine that belongs to the Computer Architecture Group at the University of Zaragoza. Your user id is the same for all the machines in the [DIIS](https://diis.unizar.es/es), _letter "a" followed by your NIP_, and the password is `centro6-datos2-computadores8`.
 
 ### Measuring Energy and Power on linux
 
@@ -164,7 +164,7 @@ To _simulate_ the effect of unbalance, we are going to modify the parallel pi_ta
 
 Please create a new pi_taylor_unbalanced based on the [pi_taylor_parallel.cc](https://github.com/universidad-zaragoza/designing-modern-processors/blob/main/pi-taylor/pi_taylor_parallel.cc) source code. Modify the program to run always with for 4 threads, 100000000 steps, and add 4 arguments representing the amount of work that each thread should perform. All these arguments together should add 1.0.
 
-Then run the following combinations of load: [ 0.85, 0.05, 0.05, 0.05], [ 0.3, 0.3, 0.3, 0.1] and [0.5, 0.2, 0.15, 0.15], plot the results for execution time and total power with the combinations on the X axe, and answer the following questions;
+Then run the following combinations of load: [ 0.85, 0.05, 0.05, 0.05], [ 0.3, 0.3, 0.3, 0.1] and [0.5, 0.2, 0.15, 0.15], plot the results for execution time and total power with the combinations on the X axe, including the previously run balanced version [0.25, 0.25, 0.25, 0.25], and answer the following questions;
 
 ### Questions
 
@@ -176,7 +176,7 @@ Then run the following combinations of load: [ 0.85, 0.05, 0.05, 0.05], [ 0.3, 0
 
 Until now, all experiments execute a program, and the energy consumption corresponds to "useful work". However, what happens when the system is idle doing _nothing_? Without any support, the system would be consuming useless energy, and modern processors implement the [ACPI power states](https://uefi.org/htmlspecs/ACPI_Spec_6_4_html/08_Processor_Configuration_and_Control/processor-power-states.html) to sleep, and reduce consumption, when idle. ACPI distinguish several power states, starting from C0 and going to deeper sleep states that saves more energy C_x_. On the Intel Nehalem microarchitecture of `socarrat`, we have the following states:
 
-1. *C0*: Active state, the processor is not executing instructions
+1. *C0*: Active state, the processor is executing instructions
 1. *C1*: Idle state, the processor executes the `HALT` instructions, so the clock stops.
 1. *C1E*: Idle state, enhanced C1 state when Vdd also reduces
 1. *C2, ..., C6: Idle states, where the processors go to a deeper sleep state as the state number grows.
