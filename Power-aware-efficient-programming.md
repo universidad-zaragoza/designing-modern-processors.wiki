@@ -192,7 +192,7 @@ For Intel cpus in the linux kernel, the [cpuidle](https://docs.kernel.org/admin-
 ## _Optional_ Effect of frequency in performance and energy efficiency
 
 Modern processor provide support to adjust their power consumption with the adjustment of processor frequencies, aka Dynamic Voltage Frequency Scaling, via the ACPI P-states.
-In order to measure the impact of voltage-frequency scaling on performance, we are going to fix the application, Eigen's based parallel matrix multiplication on CPU, and then tune the processor frequency to see what are the differences in execution time and energy. Note that in `socarrat.unizar.es` the frequencies of all cores work in lock-step mode, so all frequencies are always the same.
+In order to measure the impact of voltage-frequency scaling on performance, we pick a single application, Eigen's based parallel matrix multiplication on CPU, and then tune the processor frequency to see what are the differences in execution time and energy. Note that in `socarrat.unizar.es` the frequencies of all cores work in lock-step mode, so all frequencies are always the same.
 
 In order to perform this optional section, we have to enable a power governor that allows to adjust the processor frequency from userspace. In Linux there are several options. First, the `userspace` governor provides this capability and can be enabled with:
 
