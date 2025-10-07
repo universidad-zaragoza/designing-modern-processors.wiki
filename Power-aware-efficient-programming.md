@@ -174,7 +174,7 @@ Then run the following combinations of load: [ 0.85, 0.05, 0.05, 0.05], [ 0.3, 0
 
 ## Impact of idle time in energy
 
-Until now, all experiments execute a program, and the energy consumption corresponds to "useful work". However, what happens when the system is idle doing _nothing_? Without any support, the system would be consuming useless energy, and modern processors implement the [ACPI power states](https://uefi.org/htmlspecs/ACPI_Spec_6_4_html/08_Processor_Configuration_and_Control/processor-power-states.html) to sleep, and reduce consumption, when idle. ACPI distinguish several power states, starting from C0 and going to deeper sleep states that saves more energy C_x_. On the Intel Nehalem microarchitecture of `socarrat`, we have the following states:
+Until now, all experiments execute a program, and the energy consumption corresponds to "useful work". However, what happens when the system is idle doing _nothing_? Without any support, the system would be consuming useless energy, and modern processors implement the [ACPI power states](https://uefi.org/htmlspecs/ACPI_Spec_6_4_html/08_Processor_Configuration_and_Control/processor-power-states.html) to sleep, and reduce consumption, when idle. ACPI distinguish several power states, starting from C0 and going to deeper sleep states that saves more energy C_x_. On the Intel Skylake microarchitecture of `socarrat`, we have the following states:
 
 1. *C0*: Active state, the processor is executing instructions
 1. *C1*: Idle state, the processor executes the `HALT` instructions, so the clock stops.
