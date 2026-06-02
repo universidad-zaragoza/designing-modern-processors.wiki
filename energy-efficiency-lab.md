@@ -2,7 +2,7 @@
 
 ## Preliminaries: 
 
-To run the experiments, we will use the socarrat.unizar.es machine that belongs to the Computer Architecture Group at the University of Zaragoza. Your user id is the same for all the machines in the [DIIS](https://diis.unizar.es/es), _letter "a" followed by your NIP_, and the password is `edge34-computing71-BIP37`.
+To run the experiments, we will use the socarrat.unizar.es machine that belongs to the Computer Architecture Group at the University of Zaragoza. Your user id is the same for all the machines in the [DIIS](https://diis.unizar.es/es), _letter "a" followed by your NIP_, and the password will be provided at the beginning of the session.
 
 ### Measuring Energy and Power on linux
 
