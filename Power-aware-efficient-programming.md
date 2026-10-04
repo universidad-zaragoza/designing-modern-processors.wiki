@@ -14,12 +14,9 @@ Also, before continuing with the lab, please take a quick look to the man page o
 [command](https://man7.org/linux/man-pages/man1/perf.1.html) and
 [manual](https://perf.wiki.kernel.org/index.php/Main_Page) to learn the the basics of the tool.
 
-As said, since the counters are not replicated for every core, if several of you run an
-experiment at the same time, the measured energy will correspond to the sum of
-the energies of all the running experiments. To get accurate results, please
-share a token on a chat. Also, you can perform the lab in couples to reduce the total number of runs.
+Regarding the origin of the power data, Intel RAPL offers readings from multiple power domains. The `power/energy-cores/` domain measures only the energy of the cores. The `power/energy-pkg/` returns the energy consumption of the whole package; this domain manages the entire CPU socket, which includes all the processor cores as well as the uncore components (e.g., the last-level cache, integrated GPU, and memory controller). Finally,  the `power/energy-ram/` reports the DRAM energy consumption. 
 
-Intel RAPL offers readings from multiple power domains. The `power/energy-cores/` domain measures only the energy of the cores. The `power/energy-pkg/` returns the energy consumption of the whole package; this domain manages the entire CPU socket, which includes all the processor cores as well as the uncore components (e.g., the last-level cache, integrated GPU, and memory controller). Finally,  the `power/energy-ram/` reports the DRAM energy consumption. 
+As said, since the counters are not replicated for every core, if several of you run an experiment at the same time, the measured energy will correspond to the sum of the energies of all the running experiments. To get accurate results, do not launch large run interactively but use the `batch` command, so jobs only start running when the load of the system is very low. Also, you can perform the lab in couples to reduce the total number of runs.
 
 ### Building the examples
 
@@ -76,7 +73,7 @@ pi_taylor_chunk(std::vector<my_float> &output,
 }
 ```
 
-Then, the main program launches a number of threads, waits for their completion, and performs the final addition and division to estimate &pi;.
+Then, the main program launches a number of threads following a fork-join approach, waits for their completion, and performs the final addition and division to estimate &pi;.
 
 ```C++
     thread_vector.reserve(threads);
@@ -94,14 +91,21 @@ Then, the main program launches a number of threads, waits for their completion,
         partial_results.end(), 0.0L);
 ```
 
-Please do not hesitate to ask about the code if you have any question. Inside your `build-release/pi-taylor` directory, there should be a `pi_taylor_parallel` binary. Two arguments control its execution, the number of steps and the number of threads. During the lab, the number of steps can be set to 100000000 to run the program just long enough.
+Please do not hesitate to ask about the code if you have any question.
+
+Inside your `build-release/pi-taylor` directory, there should be a `pi_taylor_parallel` binary. Two arguments control its execution, the number of steps and the number of threads. During the lab, the number of steps can be set to 100000000 to run the program just long enough.
 
 First, please run the program with perf (the -r 5 argument repeats the experiment 5 times) and a single thread.
 
-    $ perf stat -a -e power/energy-cores/ -r 5 ./pi_taylor_parallel 100000000 1
+    $ echo "perf stat -a -e power/energy-cores/ -r 5 ./pi_taylor_parallel 100000000 1 > output 2>&1" | batch
 
 Then, run the program with 2, 4, 8, and 16 threads, and plot the results with the number of threads in the X axe and the execution time and
-total energy in the Y axe. You can use an online service such as [colab](https://colab.research.google.com/), [jupyter](https://jupyter.org/try), your favorite spreadsheet, or your preferred tool for plotting.
+total energy in the Y axe. The build directory includes the `launch_pi_taylor.sh` script that launches all experiments inside a single batch file. Please review the file and then launch with:
+
+    $ batch < launch_pi_taylor.sh 
+
+For plotting, you can use an online service such as [colab](https://colab.research.google.com/), [jupyter](https://jupyter.org/try), your favorite spreadsheet, or your preferred tool.
+
 
 ### Questions
 
@@ -120,7 +124,7 @@ To check the effect of locality, in this exercise, you will compare a naive matr
 
 ### Questions
 
-1. Please run both versions and compare execution time, average power, and total energy. Are the energy gains for the package equal to the core gains? 
+1. Please run both versions (`naive_matrix_multiplication` and `eigen_parallel_matrix_multiplication`) and  and compare execution time, average power, and total energy for 4 threads, naive version. Are the energy gains for the package equal to the core gains? For running the experiments, please build an sh script for using it with `batch`.
 
 <a name="footnote1">1</a>: _Besides using tiling, transposing matrices, ... Eigen also can vectorize the code, so the comparison is not entirely fair._
 
@@ -146,7 +150,7 @@ Since the execution time of the code and the period of the tool is large, to est
         0    60    53     -
         0    95    54     -
 
-Now, please run the eigen_matrix_multiplication, CPU, and cublas_matrix_multiplication, GPU, applications and collect the execution time and energy of both executions for matrices of the same size.
+Now, please run the `eigen_parallel_matrix_multiplication`, CPU, and cublas_matrix_multiplication, GPU, programs without arguments and collect the execution time and energy of both executions for matrices of the same size. In this case, you have to run the experiments interactively, so ask your peers without launching the programs.
 
 ### Questions
 
@@ -206,4 +210,4 @@ Then it is possible to adjust the frequency of the cores through the same interf
 
 ## Evaluation
 
-Fill in the responses in a brief report, 10 pages maximum, with your answers and submit it through [moodle](https://moodle.unizar.es/add/mod/assign/view.php?id=5213183) as a pdf file. _Please do not include any screen capture unless you justify its value._
+Fill in the responses in a brief report, 8 pages maximum, with your answers and submit it through [moodle](https://moodle.unizar.es/add/mod/assign/view.php?id=5213183) as a pdf file. _Please do not include any screen capture unless you justify its value._
