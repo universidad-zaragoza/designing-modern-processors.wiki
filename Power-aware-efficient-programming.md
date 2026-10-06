@@ -6,7 +6,7 @@ To run the experiments, we will use the socarrat.unizar.es machine that belongs 
 
 ### Measuring Energy and Power on linux
 
-To measure total power (dynamic + static), we are going to rely on the Intel power hardware counters, [RAPL](https://01.org/blogs/2014/running-average-power-limit-%E2%80%93-rapl), of an Intel Skylake processor (4 cores, 2 threads/core) and read them with the `perf` tool. Since these counters are global and not per application, the results may be incorrect with multiple users. Please do not use measurements when many users are launching tasks at the same time.
+To measure total power (dynamic + static), we are going to rely on the Intel power hardware counters, [RAPL](https://kernel-internals.org/power/power-capping/), of an Intel Skylake processor (4 cores, 2 threads/core) and read them with the `perf` tool. Since these counters are global and not per application, the results may be incorrect with multiple users. Please do not use measurements when many users are launching tasks at the same time.
 
 To obtain the energy numbers, you can run the tool with:
 
@@ -122,7 +122,7 @@ If yes, why energy may depend on the number of threads ?
 
 One key programming optimization to save energy is locality. In general, when a program reuses data, there are fewer data movements between the memory hierarchy and the execution units, saving energy and reducing execution time. Matrix Multiplication is a problem where locality plays a significant role. The access pattern of each input matrix is opposite, while one matrix is traversed by rows, the other one is traversed by columns. Assuming a [row-major](https://en.wikipedia.org/wiki/Row-_and_column-major_order) order as C++ does, traversing by rows will ensure good spatial locality, while the stride access of the column-based traversing will probably trash the cache and waste a lot of energy bringing unused data to the on-chip caches.
 
-To check the effect of locality, in this exercise, you will compare a naive matrix multiplication implementation with a highly optimized version from the [Eigen](https://eigen.tuxfamily.org/index.php?title=Main_Page) library <sup>[1](#footnote1)</sup>. The code of both versions is located inside the [matrix-multiplication](https://github.com/universidad-zaragoza/designing-modern-processors/tree/main/matrix-multiplication) directory. Please review the source code of the naive version and read the [Eigen documentation(https://libeigen.gitlab.io/eigen/docs-5.0/TopicInsideEigenExample.html) and try to make a mental model of the cache accesses to assess their locality (both spatial and temporal).
+To check the effect of locality, in this exercise, you will compare a naive matrix multiplication implementation with a highly optimized version from the [Eigen](https://eigen.tuxfamily.org/index.php?title=Main_Page) library <sup>[1](#footnote1)</sup>. The code of both versions is located inside the [matrix-multiplication](https://github.com/universidad-zaragoza/designing-modern-processors/tree/main/matrix-multiplication) directory. Please review the source code of the naive version and read the [Eigen documentation] (https://libeigen.gitlab.io/eigen/docs-5.0/TopicInsideEigenExample.html) and try to make a mental model of the cache accesses to assess their locality (both spatial and temporal).
 
 ### Questions
 
