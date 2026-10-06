@@ -6,7 +6,9 @@ To run the experiments, we will use the socarrat.unizar.es machine that belongs 
 
 ### Measuring Energy and Power on linux
 
-To measure total power (dynamic + static), we are going to rely on the Intel power hardware counters, [RAPL](https://01.org/blogs/2014/running-average-power-limit-%E2%80%93-rapl), of an Intel Skylake processor (4 cores, 2 threads/core) and read them with the `perf` tool. Since these counters are global and not per application, the results may be incorrect with multiple users. You can run the tool with:
+To measure total power (dynamic + static), we are going to rely on the Intel power hardware counters, [RAPL](https://01.org/blogs/2014/running-average-power-limit-%E2%80%93-rapl), of an Intel Skylake processor (4 cores, 2 threads/core) and read them with the `perf` tool. Since these counters are global and not per application, the results may be incorrect with multiple users. Please do not use measurements when many users are launching tasks at the same time.
+
+To obtain the energy numbers, you can run the tool with:
 
     $ perf stat -a -e "power/energy-cores/" <cmd>
 
@@ -14,7 +16,7 @@ Also, before continuing with the lab, please take a quick look to the man page o
 [command](https://man7.org/linux/man-pages/man1/perf.1.html) and
 [manual](https://perf.wiki.kernel.org/index.php/Main_Page) to learn the the basics of the tool.
 
-Regarding the origin of the power data, Intel RAPL offers readings from multiple power domains. The `power/energy-cores/` domain measures only the energy of the cores. The `power/energy-pkg/` returns the energy consumption of the whole package; this domain manages the entire CPU socket, which includes all the processor cores as well as the uncore components (e.g., the last-level cache, integrated GPU, and memory controller). Finally,  the `power/energy-ram/` reports the DRAM energy consumption. 
+Regarding the origin of the power data, Intel RAPL offers readings from multiple power domains. A power domain is a collection of hardware blocks that share the same power and ground supply lines. The `power/energy-cores/` domain measures only the energy of the cores. The `power/energy-pkg/` returns the energy consumption of the whole package; this domain manages the entire CPU socket, which includes all the processor cores as well as the uncore components (e.g., the last-level cache, integrated GPU, and memory controller). Finally,  the `power/energy-ram/` reports the DRAM energy consumption. 
 
 As said, since the counters are not replicated for every core, if several of you run an experiment at the same time, the measured energy will correspond to the sum of the energies of all the running experiments. To get accurate results, do not launch large run interactively but use the `batch` command, so jobs only start running when the load of the system is very low. Also, you can perform the lab in couples to reduce the total number of runs.
 
